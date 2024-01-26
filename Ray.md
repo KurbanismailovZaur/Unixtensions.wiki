@@ -1,31 +1,29 @@
-# Ray
-
-На данной странице вы можете ознакомиться с методами расширения структуры `Ray`. 
+On this page you can familiarize yourself with methods for extending the `Ray` structure.
 
 ## `Reversed`
 
-Возвращает обратный луч. В качестве параметра надо указывать дистанцию, начиная от которой луч начинает “лететь” обратно. Это дистанция отсчитывается от исходной точки оригинального луча. 
+Returns the return ray. As a parameter, you must specify the distance from which the beam begins to “fly” back. This distance is measured from the origin of the original beam.
 
 ```csharp
-// Получаем обратный луч, начало которого начинается на 10 метре вдоль исходного луча.
+// We get a return beam, the beginning of which begins at 10 meters along the original beam.
 var reversed = ray.Reversed(10f);
 
-// Получаем обратный луч, начало которого начинается из условной бесконечности вдоль оригинального луча.
+// We get a return ray, the beginning of which starts from conditional infinity along the original ray.
 var reversed = ray.Reversed(float.MaxValue);
 ```
 
 ## `RandomDeflected`
 
-Возвращает луч отклоненный от своего оригинального направления на рандомный угол.
+Returns a ray deviated from its original direction by a random angle.
 
 ```csharp
 var ray = new Ray(Vector3.zero, Vector3.forward);
             
-// Отклоняем максимум на 45 градусов в любом направлении.
+// Deflect a maximum of 45 degrees in any direction.
 var deflected1 = ray.RandomDeflected(45f);
 
-// Отклоняем максимум на 45 градусов по оси x и максимум на 90 градусов по оси y.
+// Offset a maximum of 45 degrees on the x-axis and a maximum of 90 degrees on the y-axis.
 var deflected2 = ray.RandomDeflected(45f, 90f, Vector3.up);
 ```
 
-Как видите, вы можете задавать разные углы отклонения по разным осям. Вам также надо передавать направление макушки для луча, чтобы было понятно куда направлены оси `x` и `y`.
+As you can see, you can set different deflection angles on different axes. You also need to convey the direction of the top of the beam so that it is clear where the `x` and `y` axes are directed.
