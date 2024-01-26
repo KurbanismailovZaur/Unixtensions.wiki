@@ -1,1 +1,1 @@
-Welcome to the Extensions wiki!
+# Installation and configuration
