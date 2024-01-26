@@ -58,7 +58,4 @@ var scaler = GetComponentInParent<CanvasScaler>();
 var point = Camera.main.WorldToScreenPoint(position, scaler);
 ```
 
-<aside>
 💡 The regular `Camera.main.WorldToScreenPoint` method, which does not accept a `scaler`, does not take into account the scale factor, and therefore the value it returns will be offset from the expected position on the canvas.
-
-</aside>
