@@ -184,3 +184,28 @@ Use the `Vector3Extensions.EventlyDistributedPointOnSphere` method to get an eve
 ```csharp
 var point = Vector2Extensions.EventlyDistributedPointOnSphere(0, 1f, 10);
 ```
+
+## `RandomDeflected`
+
+Returns a vector deviated from its original direction by a random angle. You specify the maximum deflection angle using the parameter in parentheses.
+
+```csharp
+// Deflect a maximum of 45 degrees in any direction.
+var deflected1 = Vector3.forward.RandomDeflected(45f);
+
+// Offset a maximum of 45 degrees on the x-axis and a maximum of 90 degrees on the y-axis.
+var deflected2 = Vector3.forward.RandomDeflected(45f, 90f, Vector3.up);
+```
+
+As you can see, you can set different deflection angles on different axes. You also need to convey the direction of the top of the head for the vector, so that it is clear where the `x` and `y` axes are directed.
+
+## `Rotate`
+
+Rotates `Vector2` by the specified angle.
+
+```csharp
+var vector = new Vector2(0f, 1f);
+
+// Rotate the vector 90f counterclockwise.
+vector = vector.Rotate(90f);
+```
